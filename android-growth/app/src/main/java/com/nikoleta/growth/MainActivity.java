@@ -29,7 +29,7 @@ public class MainActivity extends Activity {
         web.setBackgroundColor(Color.rgb(246,242,233));
         root.addView(web, new FrameLayout.LayoutParams(-1,-1));
         setContentView(root);
-        if (state == null) web.loadUrl("https://nikolp2022.github.io/nikoleta-wellness-ceo/personal-growth/");
+        if (state == null) web.loadUrl("https://nikolp2022.github.io/nikoleta-wellness-ceo/personal-transformation/");
         else web.restoreState(state);
     }
     @Override protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); if(web!=null) web.saveState(out); }
