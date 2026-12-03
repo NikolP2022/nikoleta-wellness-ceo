@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#073b32"><meta name="description" content="Το προσωπικό σου ημερολόγιο αυτογνωσίας, αυτοβελτίωσης και αλλαγής.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>My Personal Transformation</title>
+<style>
+:root{--green:#073b32;--green2:#0e5948;--gold:#c7a45b;--cream:#f7f4ec;--ink:#20342e;--muted:#718078;--line:#e6e1d5}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#052e28,#0e5948);color:#fff;padding:26px 18px 22px;border-bottom:3px solid var(--gold)}
+.wrap{max-width:760px;margin:auto}header .eyebrow{color:#e2c986;letter-spacing:.16em;font-size:11px;font-weight:700}h1{font-family:Georgia,serif;font-size:clamp(25px,6vw,36px);line-height:1.12;margin:8px 0}header p{margin:8px 0 0;color:#e3eee8}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}.date{font-size:13px;color:var(--muted);margin:4px 2px 14px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 16px}.nav button{border:1px solid var(--line);background:#fff;color:var(--green);border-radius:13px;padding:11px 3px;font-size:12px;font-weight:700}.nav button.active{background:var(--green);color:white;border-color:var(--green)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 5px 18px #173a2910}.card h2{font: bold 21px Georgia,serif;color:var(--green);margin:0 0 9px}.card h3{margin:0 0 7px;color:var(--green);font-size:16px}.gold{color:#a17b32}.muted{color:var(--muted);font-size:13px}.prompt{font:18px/1.4 Georgia,serif}
+label{display:block;font-weight:650;font-size:13px;margin:13px 0 6px}input,textarea,select{width:100%;border:1px solid #dcd7ca;border-radius:11px;padding:12px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:92px;resize:vertical}
+.btn{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 16px;font-weight:700;font-size:14px;cursor:pointer}.btn.secondary{background:#efe8d7;color:var(--green)}.btn.danger{background:#f7e9e5;color:#8c3527}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat div{background:#f5f2e9;border-radius:13px;padding:12px}.stat strong{display:block;color:var(--green);font:24px Georgia,serif}
+.entry{border-top:1px solid var(--line);padding:12px 0}.entry:first-child{border-top:0}.entry small{color:var(--muted)}.hidden{display:none!important}.quote{border-left:3px solid var(--gold);padding:8px 12px;background:#faf8f2;border-radius:0 10px 10px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+@media(min-width:600px){main{padding-top:22px}.nav button{font-size:14px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="eyebrow">MY PERSONAL JOURNEY</div><h1>My Personal<br>Transformation</h1><p>Κάθε μέρα ένα μικρό βήμα προς την καλύτερη εκδοχή μου.</p></div></header>
+<main>
+<div class="date" id="today"></div>
+<nav class="nav" aria-label="Κύρια πλοήγηση">
+<button class="active" data-tab="home">Αρχική</button><button data-tab="diary">Ημερολόγιο</button><button data-tab="goals">Στόχοι</button><button data-tab="learn">Μαθήματα</button>
+</nav>
+<section id="home">
+<div class="card"><div class="gold" style="font-size:11px;font-weight:800;letter-spacing:.12em">Η ΣΚΕΨΗ ΤΗΣ ΗΜΕΡΑΣ</div><p class="prompt" id="dailyQuote"></p><div class="muted">Η αλλαγή δεν χρειάζεται να είναι τέλεια. Χρειάζεται να είναι σταθερή.</div></div>
+<div class="stat"><div><strong id="entryCount">0</strong><span class="muted">Καταχωρίσεις</span></div><div><strong id="goalCount">0</strong><span class="muted">Ενεργοί στόχοι</span></div></div>
+<div class="card"><h2>Η σημερινή μου πρόθεση</h2><label for="intention">Σήμερα επιλέγω να…</label><textarea id="intention" placeholder="Γράψε μια πρόθεση για τη σημερινή ημέρα…"></textarea><button class="btn" id="saveIntention">Αποθήκευση πρόθεσης</button></div>
+<div class="card"><h2>Μικρή καθημερινή υπενθύμιση</h2><p>Δεν χρειάζεται να αλλάξεις τα πάντα σήμερα. Διάλεξε μία μικρή πράξη που σε φέρνει πιο κοντά σε αυτό που θέλεις να γίνεις.</p></div>
+</section>
+<section id="diary" class="hidden">
+<div class="card"><h2>Το ημερολόγιό μου</h2><p class="muted">Ένας ιδιωτικός χώρος για σκέψεις, συναισθήματα και συνειδητές επιλογές.</p>
+<label for="mood">Πώς αισθάνομαι σήμερα;</label><select id="mood"><option>Ήρεμη</option><option>Χαρούμενη</option><option>Ευγνώμων</option><option>Αγχωμένη</option><option>Κουρασμένη</option><option>Αβέβαιη</option><option>Αποφασισμένη</option></select>
+<label for="good">Τι πήγε καλά σήμερα;</label><textarea id="good" placeholder="Κατέγραψε ακόμη και κάτι μικρό…"></textarea>
+<label for="challenge">Τι με δυσκόλεψε και τι έμαθα;</label><textarea id="challenge" placeholder="Τι θα κρατήσω ως μάθημα;…"></textarea>
+<label for="next">Ποιο είναι το επόμενο μικρό μου βήμα;</label><textarea id="next" placeholder="Μια συγκεκριμένη πράξη για αύριο…"></textarea>
+<button class="btn" id="saveEntry">Αποθήκευση ημερήσιας καταχώρισης</button></div>
+<div class="card"><h2>Οι καταχωρίσεις μου</h2><div id="entries"><p class="muted">Δεν υπάρχουν ακόμη καταχωρίσεις.</p></div></div>
+</section>
+<section id="goals" class="hidden">
+<div class="card"><h2>Οι στόχοι μου</h2><label for="goalName">Τι θέλω να πετύχω;</label><input id="goalName" placeholder="π.χ. Να διαβάζω 15 λεπτά καθημερινά"><label for="goalDate">Μέχρι πότε;</label><input id="goalDate" type="date"><button class="btn" id="addGoal">Προσθήκη στόχου</button></div>
+<div class="card"><h2>Η πορεία μου</h2><div id="goalsList"><p class="muted">Πρόσθεσε τον πρώτο σου στόχο.</p></div></div>
+</section>
+<section id="learn" class="hidden">
+<div class="card"><div class="gold" style="font-size:11px;font-weight:800;letter-spacing:.12em">ΜΙΚΡΟ ΜΑΘΗΜΑ</div><h2 id="lessonTitle">Η δύναμη της αυτοπαρατήρησης</h2><p id="lessonText">Πριν αλλάξεις μια συνήθεια, χρειάζεται πρώτα να την παρατηρήσεις χωρίς να κρίνεις τον εαυτό σου. Για μία ημέρα, σημείωσε πότε εμφανίζεται, τι προηγήθηκε και πώς αισθάνεσαι.</p><h3>Άσκηση ημέρας</h3><p id="lessonExercise">Ποια επαναλαμβανόμενη σκέψη ή συνήθεια θα ήθελες να κατανοήσεις καλύτερα; Γράψε τι την πυροδοτεί και ποια διαφορετική αντίδραση θα ήθελες να δοκιμάσεις.</p><button class="btn secondary" id="nextLesson">Επόμενο μάθημα</button></div>
+<div class="card"><h2>Η προσωπική μου δέσμευση</h2><p>Σήμερα θα δοκιμάσω την άσκηση με περιέργεια και καλοσύνη προς τον εαυτό μου.</p></div>
+</section>
+<footer>MY PERSONAL TRANSFORMATION · Η προσωπική σου διαδρομή, ένα βήμα τη φορά.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), read=(k,d)=>{try{return JSON.parse(localStorage.getItem('mpt_'+k))??d}catch{return d}}, write=(k,v)=>localStorage.setItem('mpt_'+k,JSON.stringify(v));
+const dateKey=()=>new Date().toLocaleDateString('en-CA');const niceDate=()=>new Intl.DateTimeFormat('el-GR',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date());
+$('today').textContent=niceDate();
+const quotes=['Η πρόοδος αρχίζει όταν αποφασίζεις να κάνεις το πρώτο μικρό βήμα.','Μπορώ να εξελίσσομαι χωρίς να είμαι αυστηρή με τον εαυτό μου.','Οι καθημερινές επιλογές μου διαμορφώνουν το αύριο μου.','Δεν συγκρίνομαι. Παρατηρώ τη δική μου πορεία.','Κάθε νέα μέρα είναι μια ευκαιρία να επιλέξω ξανά.'];
+$('dailyQuote').textContent=quotes[new Date().getDate()%quotes.length];
+let entries=read('entries',[]),goals=read('goals',[]);
+$('intention').value=read('intentions',{})[dateKey()]||'';
+$('saveIntention').onclick=()=>{let x=read('intentions',{});x[dateKey()]=$('intention').value;write('intentions',x);alert('Η πρόθεσή σου αποθηκεύτηκε.');};
+$('saveEntry').onclick=()=>{let e={date:dateKey(),mood:$('mood').value,good:$('good').value,challenge:$('challenge').value,next:$('next').value};if(!e.good&&!e.challenge&&!e.next){alert('Γράψε πρώτα κάτι στο ημερολόγιό σου.');return}entries=entries.filter(x=>x.date!==e.date);entries.unshift(e);write('entries',entries);render();alert('Η ημερήσια καταχώρισή σου αποθηκεύτηκε.');};
+function render(){ $('entryCount').textContent=entries.length;$('goalCount').textContent=goals.filter(g=>!g.done).length;$('entries').innerHTML=entries.length?entries.map(e=>'<div class="entry"><strong>'+new Date(e.date+'T12:00:00').toLocaleDateString('el-GR')+' · '+esc(e.mood)+'</strong><p>'+esc(e.good||'')+'</p>'+(e.challenge?'<small>Μάθημα: '+esc(e.challenge)+'</small>':'')+(e.next?'<p><small>Επόμενο βήμα: '+esc(e.next)+'</small></p>':'')+'</div>').join(''):'<p class="muted">Δεν υπάρχουν ακόμη καταχωρίσεις.</p>';
+$('goalsList').innerHTML=goals.length?goals.map((g,i)=>'<div class="entry"><label style="display:flex;gap:8px;align-items:center"><input style="width:auto" type="checkbox" '+(g.done?'checked':'')+' data-goal="'+i+'"><span style="'+(g.done?'text-decoration:line-through;opacity:.6':'')+'">'+esc(g.name)+'</span></label><small>'+(g.date?'Προθεσμία: '+new Date(g.date+'T12:00:00').toLocaleDateString('el-GR'):'Χωρίς προθεσμία')+'</small> <button class="btn danger" style="padding:5px 9px;font-size:11px;float:right" data-delete="'+i+'">Διαγραφή</button></div>').join(''):'<p class="muted">Πρόσθεσε τον πρώτο σου στόχο.</p>';
+document.querySelectorAll('[data-goal]').forEach(x=>x.onchange=()=>{goals[+x.dataset.goal].done=x.checked;write('goals',goals);render()});document.querySelectorAll('[data-delete]').forEach(x=>x.onclick=()=>{goals.splice(+x.dataset.delete,1);write('goals',goals);render()});}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('addGoal').onclick=()=>{let name=$('goalName').value.trim();if(!name){alert('Γράψε τον στόχο σου.');return}goals.push({name,date:$('goalDate').value,done:false});write('goals',goals);$('goalName').value='';$('goalDate').value='';render();};
+const lessons=[['Η δύναμη της αυτοπαρατήρησης','Πριν αλλάξεις μια συνήθεια, χρειάζεται πρώτα να την παρατηρήσεις χωρίς να κρίνεις τον εαυτό σου. Σημείωσε πότε εμφανίζεται, τι προηγήθηκε και πώς αισθάνεσαι.','Ποια επαναλαμβανόμενη σκέψη ή συνήθεια θα ήθελες να κατανοήσεις καλύτερα;'],['Οι σκέψεις δεν είναι γεγονότα','Μια σκέψη είναι μια ερμηνεία, όχι πάντα η πλήρης πραγματικότητα. Δοκίμασε να αναρωτηθείς: ποια στοιχεία έχω και ποια άλλη εξήγηση υπάρχει;','Γράψε μια σκέψη που σε περιορίζει και διατύπωσέ την με πιο ισορροπημένο τρόπο.'],['Μικρές συνήθειες, σταθερή πρόοδος','Οι αλλαγές γίνονται πιο διαχειρίσιμες όταν τις χωρίζεις σε μικρές πράξεις που μπορείς να επαναλαμβάνεις.','Ποια συνήθεια δύο λεπτών μπορείς να ξεκινήσεις σήμερα;'],['Μαθαίνω να λέω όχι','Τα προσωπικά όρια βοηθούν να προστατεύεις τον χρόνο, την ενέργεια και τις αξίες σου. Μπορείς να είσαι ευγενική και ταυτόχρονα σαφής.','Σε ποια κατάσταση χρειάζεσαι ένα πιο καθαρό όριο;']];let li=0;function lesson(){let l=lessons[li%lessons.length];$('lessonTitle').textContent=l[0];$('lessonText').textContent=l[1];$('lessonExercise').textContent=l[2]}$('nextLesson').onclick=()=>{li++;lesson()};lesson();
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['home','diary','goals','learn'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));});render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
