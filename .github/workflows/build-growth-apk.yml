@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "android-growth/**"
+      - "personal-growth/**"
       - ".github/workflows/build-growth-apk.yml"
 permissions:
   contents: read
