@@ -22,7 +22,7 @@ main{padding:30px clamp(18px,4vw,54px) 60px;max-width:1200px;width:100%;margin:a
 <div class="field"><label>EMAIL</label><input id="email" type="email" placeholder="Το email σου" autocomplete="email"></div><div class="field"><label>ΚΩΔΙΚΟΣ</label><input id="password" type="password" placeholder="Τουλάχιστον 6 χαρακτήρες" autocomplete="current-password"></div>
 <div class="auth-actions"><button class="btn" id="loginBtn">Σύνδεση</button><button class="btn ghost" id="signupBtn">Εγγραφή</button></div><div class="status" id="authStatus">Χρησιμοποίησε τον λογαριασμό σου για ασφαλή συγχρονισμό.</div></div></div>
 <div id="app" class="app hidden">
-<header class="topbar"><div class="brand"><div class="brand-icon">✦</div><div><div class="brand-name">My Personal Growth</div><div class="brand-sub">ACADEMY · DAILY DEVELOPMENT</div></div></div><div class="top-right"><span class="sync" id="syncState">● Συνδεδεμένη</span><button class="btn small ghost" id="logoutBtn" style="color:white;border-color:#ffffff55">Έξοδος</button></div></header>
+<header class="topbar"><div class="brand"><div class="brand-icon">✦</div><div><div class="brand-name">My Personal Growth</div><div class="brand-sub">ACADEMY · DAILY DEVELOPMENT</div></div></div><div class="top-right"><span class="sync" id="syncState">● Συνδεδεμένη</span><button class="btn small gold" id="installBtn" type="button">✦ Εγκατάσταση</button><button class="btn small ghost" id="logoutBtn" style="color:white;border-color:#ffffff55">Έξοδος</button></div></header>
 <div class="shell"><aside class="side"><div class="side-label">Ο ΧΩΡΟΣ ΜΟΥ</div><nav class="nav" id="sideNav"></nav><div class="side-note">«Δεν χρειάζεται να γίνεις κάποια άλλη. Χρειάζεται να ανακαλύψεις τι μπορείς να γίνεις.»</div><div class="muted" style="padding:10px">Τα δεδομένα σου αποθηκεύονται ιδιωτικά στον λογαριασμό σου.</div></aside><main id="view"></main></div>
 <nav class="mobile-nav" id="mobileNav"></nav></div><div id="toast" class="toast hidden"></div>
 <script type="module">
@@ -31,6 +31,9 @@ const SUPABASE_URL='https://vbkuvexyqehmpeeejqbh.supabase.co';
 const SUPABASE_KEY='sb_publishable__nczNPWr3do_hqi6MCS0AQ_fjYCXhGk';
 const sb=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;const b=$('installBtn');if(b)b.textContent='✦ Εγκατάσταση εφαρμογής'});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;const b=$('installBtn');if(b)b.textContent='✓ Εγκαταστάθηκε'});
 const today=()=>new Date().toLocaleDateString('sv-SE');
 const niceDate=()=>new Intl.DateTimeFormat('el-GR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -117,6 +120,7 @@ async function showApp(u){user=u;$('auth').classList.add('hidden');$('app').clas
 $('loginBtn').onclick=async()=>{const {data,error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('authStatus').textContent=error?error.message:'Έγινε σύνδεση.';if(data.user)await showApp(data.user)};
 $('signupBtn').onclick=async()=>{const {data,error}=await sb.auth.signUp({email:$('email').value.trim(),password:$('password').value});$('authStatus').textContent=error?error.message:(data.session?'Ο λογαριασμός δημιουργήθηκε.':'Έλεγξε το email σου για επιβεβαίωση και μετά συνδέσου.');if(data.session&&data.user)await showApp(data.user)};
 $('logoutBtn').onclick=async()=>{await sb.auth.signOut();records=[];$('app').classList.add('hidden');$('auth').classList.remove('hidden')};
+$('installBtn').onclick=async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('installBtn').textContent=choice?.outcome==='accepted'?'✓ Εγκαταστάθηκε':'✦ Εγκατάσταση';return}alert('Για να αποκτήσεις ξεχωριστό εικονίδιο, άνοιξε το μενού του Chrome (⋮) και επίλεξε «Εγκατάσταση εφαρμογής» ή «Προσθήκη στην αρχική οθόνη».')};
 sb.auth.onAuthStateChange((_event,session)=>{if(session?.user&&!user)showApp(session.user)});
 const {data:{session}}=await sb.auth.getSession();if(session?.user)await showApp(session.user);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
