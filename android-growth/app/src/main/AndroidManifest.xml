@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <application android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="Personal Growth Academy" android:usesCleartextTraffic="false" android:icon="@drawable/ic_academy">
+    <application android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="My Personal Transformation" android:usesCleartextTraffic="false" android:icon="@drawable/ic_academy">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
