@@ -1,8 +1,9 @@
 {
+  "id": "/nikoleta-wellness-ceo/nlp-academy/",
   "name": "Nikoleta Healthy Life – Η Τριλογία Herbalife & NLP",
   "short_name": "Η Τριλογία",
   "description": "Τρία ψηφιακά βιβλία για επικοινωνία, ανάπτυξη, coaching και ηγεσία.",
-  "start_url": "./?edition=1",
+  "start_url": "./?standalone=1",
   "scope": "./",
   "display": "standalone",
   "background_color": "#eee9df",
@@ -10,7 +11,13 @@
   "icons": [
     {
       "src": "./icon.svg",
-      "sizes": "any",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     }
