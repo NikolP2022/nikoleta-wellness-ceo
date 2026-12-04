@@ -38,6 +38,54 @@ body{background:radial-gradient(ellipse at 10% 5%,#fffdf8 0,#f1eadb 65%,#e9e1d1 
 @page{size:A4;margin:18mm 17mm 20mm}
 @media print{body{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.content{min-height:0;padding:16mm 15mm 20mm;border:0;box-shadow:none;background:#fffdf7!important;break-after:page}.content:before{inset:5mm}.content:after{bottom:5mm}.content p,.content li{font-size:11.5pt;line-height:1.65}.content>h2{font-size:23pt!important}.content .toolbar{display:none!important}.content .exercise textarea{border:1px solid #aaa}}
 
+
+/* REFERENCE-LED EDITORIAL STYLE: ivory, forest green, botanical gold */
+:root{--cream:#f8f5ec;--paper:#fffdf7;--green:#06452f;--deep:#002d20;--gold:#bd9140;--sage:#e8eee2;--ink:#24352c;--muted:#65746a;--line:#d9c99f}
+body{background:#f2eee4;color:var(--ink)}
+.top{background:linear-gradient(115deg,#fffdf7 0%,#f3eddf 48%,#fffdf7 100%);color:var(--green);border-bottom:3px solid var(--gold);position:relative}
+.top:after{content:"";position:absolute;right:5%;bottom:9px;width:130px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.brand h1{color:var(--green);letter-spacing:1.2px}.brand small{color:#94712f}.tag{color:#415c4b}
+.layout{max-width:1180px;gap:24px}
+.side{background:linear-gradient(180deg,#fffdf7,#f3efe4);border:1px solid #d9c99f;box-shadow:0 10px 28px #193b2610}
+.side h3{color:#96742f;letter-spacing:2px}
+.nav button{font-family:Arial,sans-serif;font-size:13px;border-radius:4px;border-left:3px solid transparent}
+.nav button.active,.nav button:hover{background:#e8eee2;color:#06452f;border-left-color:#bd9140}
+.panel{border-radius:4px;background:var(--paper);border:1px solid #e0d4b8;box-shadow:0 10px 30px #213b2b12}
+.hero{background:linear-gradient(112deg,#003522 0%,#06452f 60%,#0b553c 100%);border:1px solid var(--gold);border-radius:3px}
+.hero:before{inset:9px;border:1px solid #c9a45b;border-radius:0}
+.hero:after{content:"✧  ❧";right:28px;top:18px;font-size:68px;color:#d9bd7760}
+.hero h2{font-family:Georgia,serif;letter-spacing:.3px}
+.vol{border-radius:3px;background:linear-gradient(160deg,#fffefa,#f4f0e5);border:1px solid #dfd1ae;padding:20px;box-shadow:0 7px 18px #183a2710}
+.vol:before{height:5px;background:linear-gradient(90deg,#06452f 0%,#d0ad60 50%,#06452f 100%)}
+.vol .num{letter-spacing:1.5px;color:#a27c35}
+.vol h3{font-family:Georgia,serif;color:#06452f;font-size:19px}
+.action{background:#06452f;border:1px solid #bd9140;border-radius:3px;letter-spacing:.2px}
+.action.alt{background:#edf1e8;border:1px solid #c9d4c4;color:#06452f}
+.content{background:linear-gradient(145deg,#fffefa 0%,#fffdf7 76%,#f5f0e4 100%);border:1px solid #d8c79e;border-radius:2px;box-shadow:0 15px 38px #173a2715;min-height:760px;padding:clamp(28px,5vw,58px);overflow:hidden;position:relative}
+.content:before{content:"";position:absolute;inset:10px;border:1px solid #d9c99f;pointer-events:none;z-index:0}
+.content:after{content:"NIKOΛETA HEALTHY LIFE   ✦   HERBALIFE & NLP ACADEMY";position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#8f783f;font:9px Arial,sans-serif;letter-spacing:2px}
+.content>*{position:relative;z-index:1}
+.content .eyebrow{display:flex;align-items:center;gap:12px;color:#9a762f;letter-spacing:2px;font:700 10px Arial,sans-serif;margin:0 0 15px}
+.content .eyebrow:before,.content .eyebrow:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#bd9140)}
+.content .eyebrow:after{background:linear-gradient(90deg,#bd9140,transparent)}
+.content>h2{font:600 clamp(28px,4vw,39px) Georgia,serif!important;line-height:1.2!important;text-align:left;color:#06452f!important;margin:0 0 27px!important;padding:0 0 18px;border-bottom:2px solid #d7c18b}
+.content h3{font:700 19px Georgia,serif!important;color:#075039!important;border-left:4px solid #bd9140;padding:5px 0 5px 13px;margin:26px 0 11px!important}
+.content p,.content li{font:16px/1.82 Georgia,serif;color:#29392f}
+.content p{margin:0 0 14px}
+.content ul,.content ol{padding-left:26px;margin:10px 0 20px}
+.content li{padding:3px 0 3px 5px}
+.content li::marker{color:#a98137}
+.content strong{color:#06452f}
+.content .callout{background:linear-gradient(100deg,#f1f0e4,#faf8f0);border:1px solid #e1d4b3;border-left:4px solid #bd9140;border-radius:0;padding:17px 20px;margin:20px 0;box-shadow:none}
+.content .exercise{background:linear-gradient(145deg,#e9efe5,#f5f6ef);border:1px solid #cbd8c5;border-radius:3px;padding:20px}
+.content .exercise textarea{border:1px solid #c6d1c1;border-radius:2px}
+.content .toolbar{border-top:1px solid #d9c99f;padding-top:20px;margin-top:36px}
+.content .toolbar button{border-radius:3px}
+.footer{color:#6e755f;letter-spacing:.5px}
+@media(max-width:760px){.content{min-height:0;padding:28px 22px 58px}.content p,.content li{font-size:15.5px;line-height:1.75}.content:before{inset:7px}.content:after{font-size:7px;letter-spacing:1px}.brand img{width:50px;height:50px}}
+@page{size:A4;margin:16mm 15mm 19mm}
+@media print{body{background:white!important}.content{min-height:0;padding:14mm 13mm 20mm;box-shadow:none;border:0;break-after:page;background:#fffdf7!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.content:before{inset:4mm}.content:after{bottom:4mm}.content p,.content li{font-size:11.5pt;line-height:1.65}.content .toolbar{display:none!important}.top,.side,.footer{display:none!important}.layout{display:block;padding:0}}
+
 </style></head><body><div class="app"><header class="top"><div class="brand"><img src="./icon.svg" alt="NLP Academy"><div><small>NIKOΛΕΤΑ HEALTHY LIFE</small><h1>NLP & HERBALIFE ACADEMY</h1></div></div><p class="tag">Από τον νέο συνεργάτη στον επαγγελματία. Από τον επαγγελματία στον ηγέτη.</p></header>
 <div class="layout"><aside class="side"><h3>ΕΚΠΑΙΔΕΥΤΙΚΟ ΜΕΝΟΥ</h3><nav class="nav"><button class="active" data-page="home">⌂ Αρχική</button><button data-page="v1">01 · Η Δύναμη της Επικοινωνίας</button><button data-page="v2">02 · Η Τέχνη της Ανάπτυξης</button><button data-page="v3">03 · Ηγεσία και Επιτυχία</button><button data-page="practice">✎ Ασκήσεις & Εργαστήρια</button><button data-page="progress">✓ Η πρόοδός μου</button></nav><div style="margin:18px 8px 5px;font:12px Arial;color:var(--muted)">ΟΛΟΚΛΗΡΩΣΗ ΜΑΘΗΜΑΤΩΝ</div><div class="progress"><span id="bar"></span></div><div id="pct" style="font:12px Arial;color:var(--muted)">0% ολοκληρωμένα</div><div class="toolbar"><button class="action alt" id="install" hidden>＋ Εγκατάσταση εφαρμογής</button></div></aside>
 <main class="main" id="main"><section class="panel hero"><span class="pill">ΕΚΠΑΙΔΕΥΤΙΚΗ ΤΡΙΛΟΓΙΑ · 1.200 ΣΕΛΙΔΕΣ</span><h2>Η γνώση γίνεται δεξιότητα.<br>Η δεξιότητα γίνεται ηγεσία.</h2><p>Ένα βήμα τη φορά. Ξεκινάς χωρίς προηγούμενη γνώση NLP και μαθαίνεις να επικοινωνείς με σεβασμό, να παρουσιάζεις σωστά, να υποστηρίζεις πελάτες και να αναπτύσσεις ανθρώπους.</p><div class="toolbar"><button class="action" onclick="showPage('v1')">Ξεκίνα από τον Τόμο 1 →</button><button class="action alt" onclick="showPage('practice')">Πήγαινε στις ασκήσεις</button></div></section><section class="panel"><div class="eyebrow">Η εκπαιδευτική διαδρομή</div><h2 style="font:700 23px Arial;margin:8px 0 16px">Οι τρεις τόμοι</h2><div class="cards"><article class="vol"><div class="num">ΤΟΜΟΣ 01 · 400 ΣΕΛΙΔΕΣ</div><h3>Η Δύναμη της Επικοινωνίας</h3><p>NLP από το μηδέν, επικοινωνία, εμπιστοσύνη, παρουσίαση και πωλήσεις.</p><button class="action" onclick="showPage('v1')">Άνοιγμα τόμου</button></article><article class="vol"><div class="num">ΤΟΜΟΣ 02 · 400 ΣΕΛΙΔΕΣ</div><h3>Η Τέχνη της Ανάπτυξης</h3><p>Coaching, εκπαίδευση συνεργατών, συστήματα και ομαδική ανάπτυξη.</p><button class="action" onclick="showPage('v2')">Άνοιγμα τόμου</button></article><article class="vol"><div class="num">ΤΟΜΟΣ 03 · 400 ΣΕΛΙΔΕΣ</div><h3>Ηγεσία και Επιτυχία</h3><p>Στρατηγική, δημιουργία ηγετών και υπεύθυνη ανάπτυξη ομάδων.</p><button class="action" onclick="showPage('v3')">Άνοιγμα τόμου</button></article></div></section><section class="panel"><div class="eyebrow">Πρώτο μάθημα</div><h2 style="font:700 22px Arial">Τι είναι το NLP;</h2><p>Το NLP είναι ένας τρόπος να παρατηρούμε πώς σκεφτόμαστε, πώς χρησιμοποιούμε τη γλώσσα και πώς συμπεριφερόμαστε. Τα αρχικά προέρχονται από τις λέξεις Νευρογλωσσικός Προγραμματισμός. Δεν είναι μαγική τεχνική ούτε εγγύηση επιτυχίας. Είναι ένα σύνολο μοντέλων και ασκήσεων επικοινωνίας και προσωπικής παρατήρησης, των οποίων η αποτελεσματικότητα διαφέρει ανάλογα με την τεχνική και το πλαίσιο.</p><div class="callout"><strong>Η βασική μας αρχή:</strong> Δεν προσπαθούμε να ελέγξουμε τον άλλον. Προσπαθούμε να τον ακούσουμε, να καταλάβουμε τι χρειάζεται και να του δώσουμε καθαρές, ακριβείς πληροφορίες ώστε να αποφασίσει ελεύθερα.</div></section></main></div><div class="footer">NIKOΛΕΤΑ HEALTHY LIFE · NLP & HERBALIFE ACADEMY<br>Εκπαιδευτικό υλικό · Η πρόοδός σου αποθηκεύεται σε αυτή τη συσκευή</div></div>
