@@ -1,12 +1,12 @@
 {
-  "name": "Nikoleta Healthy Life – NLP & Herbalife Academy",
-  "short_name": "NLP Academy",
-  "description": "Αυτόνομη εκπαιδευτική ακαδημία πωλήσεων, coaching και ηγεσίας.",
-  "start_url": "./",
+  "name": "Nikoleta Healthy Life – Η Τριλογία Herbalife & NLP",
+  "short_name": "Η Τριλογία",
+  "description": "Τρία ψηφιακά βιβλία για επικοινωνία, ανάπτυξη, coaching και ηγεσία.",
+  "start_url": "./?edition=1",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f0e5",
-  "theme_color": "#06412f",
+  "background_color": "#eee9df",
+  "theme_color": "#102f26",
   "icons": [
     {
       "src": "./icon.svg",
