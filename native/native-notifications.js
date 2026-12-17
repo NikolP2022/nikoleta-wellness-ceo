@@ -51,7 +51,7 @@ export async function initNwNativeNotifications() {
   async function schedule(items, options = {}) {
     if (!(await ensurePermission(false))) return { scheduled: 0, permission: false };
     const now = Date.now();
-    const channelId = options.sound === 'herbalife' && customSoundAvailable ? CHANNELS.herbalife : CHANNELS.default;
+    const channelId = (options.sound !== 'default' && customSoundAvailable) ? CHANNELS.herbalife : CHANNELS.default;
     const notifications = (items || [])
       .filter(item => item && item.id && item.notify_at && new Date(item.notify_at).getTime() > now)
       .map(item => ({
@@ -70,9 +70,9 @@ export async function initNwNativeNotifications() {
     cancel: async ids => {
       if (ids?.length) await LocalNotifications.cancel({ notifications: ids.map(id => ({ id: stableId(id) })) });
     },
-    test: async (sound = 'default') => {
+    test: async (sound = 'herbalife') => {
       if (!(await ensurePermission(true))) return false;
-      const channelId = sound === 'herbalife' && customSoundAvailable ? CHANNELS.herbalife : CHANNELS.default;
+      const channelId = sound !== 'default' && customSoundAvailable ? CHANNELS.herbalife : CHANNELS.default;
       await LocalNotifications.schedule({ notifications: [{
         id: 2147483000, title: 'Nikoleta Wellness CEO',
         body: sound === 'herbalife' ? 'Δοκιμή Herbalife Bounce.' : 'Δοκιμαστική ηχητική ειδοποίηση.',
