@@ -1,5 +1,5 @@
-import { LocalNotifications } from '@capacitor/local-notifications';
-import { Capacitor } from '@capacitor/core';
+import { LocalNotifications } from 'https://esm.sh/@capacitor/local-notifications@8.0.0';
+import { Capacitor } from 'https://esm.sh/@capacitor/core@8.0.0';
 
 function stableId(value) {
   let hash = 2166136261;
