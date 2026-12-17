@@ -6,7 +6,7 @@
   "scripts": {
     "android:sync": "cap sync android",
     "android:open": "cap open android",
-    "build:web": "vite build"
+    "build:web": "vite build --root www --outDir ../dist"
   },
   "dependencies": {
     "@capacitor/android": "8.0.0",
