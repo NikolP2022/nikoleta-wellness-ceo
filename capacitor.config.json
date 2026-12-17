@@ -1,0 +1,16 @@
+{
+  "appId": "com.nikoleta.wellnessceo",
+  "appName": "Nikoleta Wellness CEO",
+  "webDir": "www",
+  "server": {
+    "url": "https://nikolp2022.github.io/nikoleta-wellness-ceo/v605.html?v=683",
+    "cleartext": false,
+    "allowNavigation": [
+      "nikolp2022.github.io",
+      "vbkuvexyqehmpeeejqbh.supabase.co"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
