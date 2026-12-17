@@ -37,7 +37,7 @@ async function syncNativeReminders(){
     await ensureSession();
     const q=await sb.from('scheduled_notifications').select('id,title,body,notify_at').eq('user_id',user.id).eq('sent',false).gt('notify_at',new Date().toISOString()).order('notify_at',{ascending:true}).limit(100);
     if(q.error)throw q.error;
-    await window.NWNativeNotifications.schedule(q.data||[]);
+    await window.NWNativeNotifications.schedule(q.data||[],{sound:'herbalife'});
   }catch(e){console.warn('NATIVE_REMINDERS',e)}
 }
 let realtimeChannel=null;
