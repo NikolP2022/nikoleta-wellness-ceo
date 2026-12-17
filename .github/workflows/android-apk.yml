@@ -34,6 +34,10 @@ jobs:
           npm run build:web
           test -s www/index.html
           test -s www/native-bridge.js
+      - name: Add custom notification sound resource when supplied
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          if [ -f native/herbalife_bounce.mp3 ]; then cp native/herbalife_bounce.mp3 android/app/src/main/res/raw/herbalife_bounce.mp3; fi
       - name: Generate Android project
         run: npx cap add android
       - name: Sync Capacitor plugins
