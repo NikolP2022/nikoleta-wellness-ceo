@@ -29,11 +29,10 @@ jobs:
           mkdir -p www
           cp v605.html www/index.html
           cp app-v605.js www/app-v605.js
-          sed -i 's#<script>window.NWNativeReady=import("./native/native-notifications.js?v=1").then(m=>m.initNwNativeNotifications()).catch(e=>{console.warn("Native notifications bridge unavailable",e);return {native:false}});</script>#<script type="module" src="./native-bridge.js"></script>#' www/index.html
-          sed -i 's#app-v605.js?v=683#app-v605.js#' www/index.html
+          cp native/native-notifications.js www/native-notifications.js
+          cp native/native-bridge.js www/native-bridge.js
           npm run build:web
-          test -s www/index.html
-          test -s www/native-bridge.js
+          test -s dist/index.html
       - name: Generate Android project
         run: npx cap add android
       - name: Sync Capacitor plugins
