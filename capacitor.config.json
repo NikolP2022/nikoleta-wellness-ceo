@@ -1,6 +1,8 @@
 {
   "appId": "com.nikoleta.wellnessceo",
   "appName": "Nikoleta Wellness CEO",
-  "webDir": "www",
-  "android": { "allowMixedContent": false }
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false
+  }
 }
