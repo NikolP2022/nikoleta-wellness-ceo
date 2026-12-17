@@ -15,6 +15,23 @@ export async function initNwNativeNotifications() {
     return { native: false };
   }
 
+  const CHANNEL_ID = 'nwceo-reminders';
+  async function ensureChannel() {
+    try {
+      await LocalNotifications.createChannel({
+        id: CHANNEL_ID,
+        name: 'Υπενθυμίσεις Nikoleta Wellness CEO',
+        description: 'Προσωπικές υπενθυμίσεις και ραντεβού',
+        importance: 5,
+        visibility: 1,
+        vibration: true,
+        sound: 'herbalife_bounce'
+      });
+    } catch (e) { console.warn('Notification channel setup', e); }
+  }
+
+  await ensureChannel();
+
   async function ensurePermission(prompt = false) {
     let permission = await LocalNotifications.checkPermissions();
     if (permission.display !== 'granted' && prompt) {
@@ -32,6 +49,7 @@ export async function initNwNativeNotifications() {
         id: stableId(item.id),
         title: item.title || 'Nikoleta Wellness CEO',
         body: item.body || 'Έχεις μια υπενθύμιση.',
+        channelId: CHANNEL_ID,
         schedule: { at: new Date(item.notify_at), allowWhileIdle: true },
         extra: { scheduledNotificationId: item.id }
       }));
@@ -52,6 +70,7 @@ export async function initNwNativeNotifications() {
         id: 2147483000,
         title: 'Nikoleta Wellness CEO',
         body: 'Δοκιμαστική ηχητική ειδοποίηση.',
+        channelId: CHANNEL_ID,
         schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }
       }] });
       return true;
