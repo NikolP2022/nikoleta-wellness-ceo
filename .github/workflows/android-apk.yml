@@ -26,6 +26,10 @@ jobs:
         run: npx cap add android
       - name: Sync Capacitor plugins
         run: npx cap sync android
+      - name: Add custom notification sound resource
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          if [ -f native/herbalife_bounce.mp3 ]; then cp native/herbalife_bounce.mp3 android/app/src/main/res/raw/herbalife_bounce.mp3; else echo 'Custom sound file is not yet committed; Android will use the system notification sound.'; fi
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
