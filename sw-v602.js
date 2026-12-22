@@ -1,10 +1,10 @@
-/* Nikoleta Wellness CEO — service worker (ενημέρωση v607, 2026-12-22)
+/* Nikoleta Wellness CEO — service worker (ενημέρωση v608, 2026-12-22)
    Ίδιο αρχείο που καταχωρεί ήδη η εφαρμογή, με προσθήκη offline cache. */
-const CACHE = 'nwceo-v607';
+const CACHE = 'nwceo-v608';
 const FILES = [
   './v605.html',
   './app-v605.js',
-  './ceo-enhancements-v607.js?v=607',
+  './ceo-enhancements-v608.js?v=608',
   './manifest.json',
   './icons/icon-192.svg',
   './icons/icon-512.svg'
@@ -21,12 +21,18 @@ self.addEventListener('activate', e => e.waitUntil(
 self.addEventListener('push', e => {
   let d = { title: 'Nikoleta Wellness CEO', body: 'Έχεις μια υπενθύμιση.', url: './v605.html' };
   try { d = { ...d, ...e.data?.json() }; } catch (_) { try { d.body = e.data?.text() || d.body; } catch (__) {} }
-  e.waitUntil(self.registration.showNotification(d.title, {
-    body: d.body || '', tag: d.tag || 'nwceo-reminder',
-    icon: './icons/icon-192.svg', badge: './icons/icon-192.svg',
-    requireInteraction: true, renotify: true, silent: false,
-    vibrate: [200, 100, 200], data: { url: d.url || './v605.html' }
-  }));
+  e.waitUntil((async () => {
+    await self.registration.showNotification(d.title, {
+      body: d.body || '', tag: d.tag || ('nwceo-reminder-' + Date.now()),
+      icon: './icons/icon-192.svg', badge: './icons/icon-192.svg',
+      requireInteraction: true, renotify: true, silent: false,
+      vibrate: [300, 120, 300, 120, 500], data: { url: d.url || './v605.html' }
+    });
+    /* Αν η σελίδα είναι ανοιχτή/παρασκήνιο, πες της να παίξει τον επιλεγμένο ήχο.
+       Με κλειδωμένη οθόνη ο ήχος είναι αυτός του καναλιού ειδοποιήσεων του Android. */
+    const cs = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+    cs.forEach(c => { try { c.postMessage({ type: 'nwceo-play-sound' }); } catch (_) {} });
+  })());
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
